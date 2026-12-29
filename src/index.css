@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "SiteFont";
+  src: url("https://use.typekit.net/af/26b618/000000000000000077586b59/31/l?subset_id=2&fvd=n4&v=3") format("woff2"),
+       url("https://use.typekit.net/af/26b618/000000000000000077586b59/31/d?subset_id=2&fvd=n4&v=3") format("woff"),
+       url("https://use.typekit.net/af/26b618/000000000000000077586b59/31/a?subset_id=2&fvd=n4&v=3") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "SiteFont", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-site: "SiteFont", sans-serif;
+  --font-oi: "Oi", serif;
+  --font-sue-ellen: "Sue Ellen Francisco", cursive;
+}
+
+@layer base {
+  html, body, button, input, textarea, select {
+    font-family: "SiteFont", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+}
+
+.sue-ellen-francisco-regular {
+  font-family: "Sue Ellen Francisco", cursive;
+  font-weight: 400;
+  font-style: normal;
+}

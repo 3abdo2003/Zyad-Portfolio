@@ -1,0 +1,6 @@
+{
+  "name": "Animation Designer Portfolio",
+  "description": "Minimal, high-impact portfolio for an animation designer & character artist with video hero, interactive project cards, hover previews, and project detail view.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
