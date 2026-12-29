@@ -3,9 +3,31 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function resolveSiteUrl(): string {
+  const custom = process.env.VITE_SITE_URL?.trim();
+  if (custom) return custom.replace(/\/+$/, '');
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) return `https://${vercelProd.replace(/\/+$/, '')}`;
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) return `https://${vercelUrl.replace(/\/+$/, '')}`;
+  return '';
+}
+
 export default defineConfig(() => {
+  const siteUrl = resolveSiteUrl();
+  const ogImageUrl = siteUrl ? `${siteUrl}/og-image.jpg` : '/og-image.jpg';
+
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
+        name: 'inject-og-image-url',
+        transformIndexHtml(html) {
+          return html.replaceAll('%OG_IMAGE_URL%', ogImageUrl);
+        },
+      },
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
